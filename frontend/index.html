@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSense AI Dashboard</title>
+    <meta name="description" content="Production-level smart agriculture dashboard with AI ML predictions, risk metrics, and offline fail-safes.">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="glass-header">
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+                <h1>AgriSense <span>AI</span></h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span> System Active
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <!-- Left Column: Sensors -->
+            <section class="panel sensors-panel">
+                <h2>Field Conditions</h2>
+                <div class="sensor-grid">
+                    
+                    <div class="sensor-card param-temp">
+                        <div class="sensor-header">
+                            <span class="icon">🌡️</span>
+                            <h3>Temperature</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span id="temp-val">--</span><span class="unit">°C</span>
+                        </div>
+                    </div>
+
+                    <div class="sensor-card param-hum">
+                        <div class="sensor-header">
+                            <span class="icon">💧</span>
+                            <h3>Humidity</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span id="hum-val">--</span><span class="unit">%</span>
+                        </div>
+                    </div>
+
+                    <div class="sensor-card param-soil">
+                        <div class="sensor-header">
+                            <span class="icon">🌱</span>
+                            <h3>Soil Moisture (Raw)</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span id="soil-val">--</span>
+                        </div>
+                        <div class="sensor-sub">Threshold: 600 (Dry)</div>
+                    </div>
+
+                    <div class="sensor-card param-light">
+                        <div class="sensor-header">
+                            <span class="icon">☀️</span>
+                            <h3>Solar Radiation</h3>
+                        </div>
+                        <div class="sensor-value">
+                            <span id="light-val">--</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Center Column: Decision Engine -->
+            <section class="panel ai-panel">
+                <h2>Hybrid Decision Engine</h2>
+                <div class="ai-module">
+                    
+                    <div class="yield-meter">
+                        <h3>Predicted Yield (ML XGBoost)</h3>
+                        <div class="yield-value"><span id="yield-val">--</span> <span>Tons/ha</span></div>
+                        <div class="progress-bar"><div class="fill" id="yield-fill"></div></div>
+                    </div>
+
+                    <div class="risk-alert" id="risk-box">
+                        <h3>Disease Risk</h3>
+                        <div class="risk-status" id="risk-val">Evaluating...</div>
+                    </div>
+
+                </div>
+                
+                <div class="action-module">
+                    <h3>Automated Action</h3>
+                    <div class="action-box" id="action-box">
+                        Awaiting Sync...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Hardware Status -->
+            <section class="panel hardware-panel">
+                <h2>Edge Device</h2>
+                
+                <div class="device-card">
+                    <div class="device-info">
+                        <strong>Node:</strong> <span id="node-id">farm_001</span>
+                    </div>
+                    <div class="device-info">
+                        <strong>Pump Relay:</strong> <span class="badge" id="pump-val">...</span>
+                    </div>
+                    <div class="device-info">
+                        <strong>Last Sync:</strong> <span id="sync-time">Never</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script for Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
